@@ -1,0 +1,62 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "timezone": "Europe/London",
+  "schedule": ["before 9am on Monday"],
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 9am on Monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Auto-merge group: dev dependencies, minor + patch",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev dependencies (non-major)",
+      "groupSlug": "dev-non-major",
+      "automerge": true
+    },
+    {
+      "description": "Auto-merge group: production patches",
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "production patches",
+      "groupSlug": "prod-patch",
+      "automerge": true
+    },
+    {
+      "description": "Manual review group: production minor updates",
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "production minors",
+      "groupSlug": "prod-minor"
+    },
+    {
+      "description": "Isolate Next.js majors so changelog gets reviewed",
+      "matchPackageNames": ["next", "@next/eslint-plugin-next", "eslint-config-next"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Next.js major",
+      "labels": ["dependencies", "major-upgrade"]
+    },
+    {
+      "description": "Isolate React majors",
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "React major",
+      "labels": ["dependencies", "major-upgrade"]
+    },
+    {
+      "description": "Isolate AI SDK majors",
+      "matchPackageNames": ["ai"],
+      "matchPackagePrefixes": ["@ai-sdk/"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "AI SDK major",
+      "labels": ["dependencies", "major-upgrade"]
+    }
+  ]
+}
